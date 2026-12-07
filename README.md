@@ -1,4 +1,9 @@
-# keykosh
+<h1>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/brand/lockup-dark.svg">
+    <img src="docs/brand/lockup.svg" alt="keykosh" height="56">
+  </picture>
+</h1>
 
 Keep your signing keys and secrets in one folder, sealed with one
 passphrase, so the folder can live in a private git repo. On a new machine
