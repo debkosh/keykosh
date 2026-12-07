@@ -129,41 +129,29 @@ func (k *Kosh) writeIdentity(id *age.X25519Identity, passphrase string) error {
 	if err != nil {
 		return err
 	}
-	var buf bytes.Buffer
-	w, err := age.Encrypt(&buf, r)
+	b, err := encrypt([]byte(id.String()+"\n"), r)
 	if err != nil {
 		return err
 	}
-	if _, err := io.WriteString(w, id.String()+"\n"); err != nil {
-		return err
-	}
-	if err := w.Close(); err != nil {
-		return err
-	}
-	return writeFile(k.path(identityFile), buf.Bytes(), 0o644)
+	return writeFile(k.path(identityFile), b, 0o644)
 }
 
 // identity unlocks the kosh's private key with passphrase.
 func (k *Kosh) identity(passphrase string) (*age.X25519Identity, error) {
-	f, err := os.Open(k.path(identityFile))
+	sb, err := os.ReadFile(k.path(identityFile))
 	if err != nil {
 		return nil, err
 	}
-	defer f.Close()
 	sid, err := age.NewScryptIdentity(passphrase)
 	if err != nil {
 		return nil, err
 	}
-	r, err := age.Decrypt(f, sid)
+	b, err := decrypt(sb, sid)
 	if err != nil {
 		var wrong *age.NoIdentityMatchError
 		if errors.As(err, &wrong) || strings.Contains(err.Error(), "incorrect passphrase") {
 			return nil, errors.New("wrong passphrase")
 		}
-		return nil, err
-	}
-	b, err := io.ReadAll(r)
-	if err != nil {
 		return nil, err
 	}
 	id, err := age.ParseX25519Identity(strings.TrimSpace(string(b)))
