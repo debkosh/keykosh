@@ -5,7 +5,6 @@ import { readFileSync, writeFileSync } from 'node:fs';
 
 const repo = 'debkosh/keykosh';
 const platforms = ['darwin/amd64', 'darwin/arm64', 'linux/amd64', 'linux/arm64'];
-const assetName = (os, arch, v) => `keykosh-${os}-${arch}`;
 
 const version = process.argv[2]?.replace(/^v/, '');
 if (!version) throw new Error('usage: node pin.mjs <version>');
@@ -13,7 +12,7 @@ if (!version) throw new Error('usage: node pin.mjs <version>');
 const assets = {};
 for (const p of platforms) {
   const [os, arch] = p.split('/');
-  const url = `https://github.com/${repo}/releases/download/v${version}/${assetName(os, arch, version)}`;
+  const url = `https://github.com/${repo}/releases/download/v${version}/keykosh-${os}-${arch}`;
   const res = await fetch(url);
   if (!res.ok) throw new Error(`${res.status} ${url}`);
   const sha256 = createHash('sha256').update(Buffer.from(await res.arrayBuffer())).digest('hex');
