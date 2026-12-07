@@ -7,7 +7,6 @@
 set -eu
 VERSION=${1:?usage: release.sh vX.Y.Z}
 DIST=dist
-NOTES=$(mktemp)
 
 go vet ./... && go test ./...
 rm -rf "$DIST" && mkdir -p "$DIST"
@@ -20,6 +19,5 @@ done
 gh release download --pattern releases.json -O "$DIST/releases.json" 2>/dev/null || true
 amarit release -version "$VERSION" -dist "$DIST" -out "$DIST/releases.json"
 
-awk -v v="## $VERSION" '$0 == v {on = 1; next} /^## / {on = 0} on' CHANGELOG.md > "$NOTES"
-gh release create "$VERSION" "$DIST"/* --title "$VERSION" --notes-file "$NOTES"
-rm -f "$NOTES"
+gh release create "$VERSION" "$DIST"/* --title "$VERSION" \
+	--notes "$(awk -v v="## $VERSION" '$0 == v {on = 1; next} /^## / {on = 0} on' CHANGELOG.md)"
