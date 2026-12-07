@@ -116,7 +116,7 @@ func Open(dir string) (*Kosh, error) {
 
 func (k *Kosh) path(rel string) string { return filepath.Join(k.Root, filepath.FromSlash(rel)) }
 
-func (k *Kosh) recipient() (age.Recipient, error) {
+func (k *Kosh) recipient() (*age.X25519Recipient, error) {
 	b, err := os.ReadFile(k.path(recipientFile))
 	if err != nil {
 		return nil, err
@@ -162,7 +162,7 @@ func (k *Kosh) identity(passphrase string) (*age.X25519Identity, error) {
 	if err != nil {
 		return nil, err
 	}
-	if id.Recipient().String() != want.(*age.X25519Recipient).String() {
+	if id.Recipient().String() != want.String() {
 		return nil, errors.New("the private key does not match .kosh/recipient; the kosh is damaged")
 	}
 	return id, nil
