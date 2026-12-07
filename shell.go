@@ -56,14 +56,13 @@ func rcFiles() []rcFile {
 	return append([]rcFile{all[first]}, append(all[:first:first], all[first+1:]...)...)
 }
 
-func shellQuote(s string) string { return `"` + strings.ReplaceAll(s, `"`, `\"`) + `"` }
-
 // lineFor is the line that sets the default in that shell's syntax.
 func lineFor(shell, root string) string {
+	quoted := `"` + strings.ReplaceAll(root, `"`, `\"`) + `"`
 	if shell == "fish" {
-		return "set -gx " + rootEnv + " " + shellQuote(root)
+		return "set -gx " + rootEnv + " " + quoted
 	}
-	return "export " + rootEnv + "=" + shellQuote(root)
+	return "export " + rootEnv + "=" + quoted
 }
 
 // setShellDefault writes line into file, replacing an earlier keykosh line.
