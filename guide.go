@@ -69,10 +69,11 @@ func tryFind(f flags) *Kosh {
 // repos and their coding agents use it.
 func afterInit(k *Kosh) {
 	root := tilde(k.Root)
-	git := "cd " + root + " && git init && git add -A && git commit -m keys"
-	if _, err := os.Stat(filepath.Join(k.Root, ".git")); err == nil {
-		git = "cd " + root + " && git add -A && git commit -m keys"
+	git := "git add -A && git commit -m keys"
+	if _, err := os.Stat(filepath.Join(k.Root, ".git")); err != nil {
+		git = "git init && " + git
 	}
+	git = "cd " + root + " && " + git
 	fmt.Printf(`
 %s is a kosh, locked with your passphrase.
 
