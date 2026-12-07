@@ -210,23 +210,27 @@ func parseFlags(in []string) (flags, []string, error) {
 	return f, rest, nil
 }
 
-// find picks the kosh: -C, else this folder, else $KEYKOSH_ROOT. It never
-// looks in parent folders.
-func find(f flags) *Kosh {
-	var k *Kosh
-	var err error
+// koshDir picks the kosh's folder: -C, else this folder, else
+// $KEYKOSH_ROOT, else "". It never looks in parent folders.
+func koshDir(f flags) (dir string, fromEnv bool) {
 	switch {
 	case f.dir != "":
-		k, err = Open(f.dir)
+		return f.dir, false
 	case IsKosh("."):
-		k, err = Open(".")
-	case os.Getenv(rootEnv) != "":
-		k, err = Open(os.Getenv(rootEnv))
-		if err != nil {
-			err = fmt.Errorf("%s=%s: %w", rootEnv, os.Getenv(rootEnv), err)
-		}
-	default:
-		err = fmt.Errorf("this folder is not a kosh and %s is not set; cd into a kosh, pass -C <dir>, or run keykosh init", rootEnv)
+		return ".", false
+	}
+	return os.Getenv(rootEnv), true
+}
+
+// find opens the kosh koshDir picks, or fails.
+func find(f flags) *Kosh {
+	dir, fromEnv := koshDir(f)
+	if dir == "" {
+		fail(fmt.Errorf("this folder is not a kosh and %s is not set; cd into a kosh, pass -C <dir>, or run keykosh init", rootEnv))
+	}
+	k, err := Open(dir)
+	if err != nil && fromEnv {
+		err = fmt.Errorf("%s=%s: %w", rootEnv, dir, err)
 	}
 	if err != nil {
 		fail(err)

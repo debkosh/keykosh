@@ -54,14 +54,7 @@ func runPrompt(f flags, args []string) {
 
 // tryFind is find without failing: nil when no kosh is in reach.
 func tryFind(f flags) *Kosh {
-	dir := f.dir
-	switch {
-	case dir != "":
-	case IsKosh("."):
-		dir = "."
-	default:
-		dir = os.Getenv(rootEnv)
-	}
+	dir, _ := koshDir(f)
 	if dir == "" {
 		return nil
 	}
