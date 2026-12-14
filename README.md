@@ -21,8 +21,8 @@ Or with npm: `npm install -g keykosh`.
 keykosh init ~/mykeykosh            # pick a passphrase; offers to set KEYKOSH_ROOT
 mkdir ~/mykeykosh/myapp
 cp release.jks ~/mykeykosh/myapp/   # drop keys in, a folder per repo
-keykosh seal                        # no passphrase needed
-cd ~/mykeykosh && git init && git add -A && git commit -m keys
+cd ~/mykeykosh && keykosh seal      # no passphrase needed
+git init && git add -A && git commit -m keys
 # push it to a PRIVATE repo
 ```
 
