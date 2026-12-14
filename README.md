@@ -93,6 +93,7 @@ they cannot open.
 | `keykosh default` | make this kosh the default (`KEYKOSH_ROOT`) |
 | `keykosh prompt [repo]` | print the guide for a coding agent to move a repo's keys in |
 | `keykosh update` | update keykosh itself |
+| `keykosh version` | print keykosh's version |
 
 ## Which kosh a command uses
 
