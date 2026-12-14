@@ -276,13 +276,6 @@ func newPassphrase() string {
 	return p
 }
 
-func confirm(q string) bool {
-	fmt.Fprintf(os.Stderr, "%s [y/N] ", q)
-	line, _ := stdin.ReadString('\n')
-	a := strings.ToLower(strings.TrimSpace(line))
-	return a == "y" || a == "yes"
-}
-
 func report(r *Result, verb string) {
 	if len(r.Done) == 0 && len(r.Skipped) == 0 {
 		say("nothing to %s", verb)
