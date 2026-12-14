@@ -221,8 +221,18 @@ func TestGitignoreCommitsOnlySealed(t *testing.T) {
 	k := newKosh(t)
 	put(t, k, "dir/key.p12", "secret")
 	must(t)(k.Seal())
+	// Git's own variables would point these commands at the caller's repo
+	// (git exports GIT_DIR to rebase --exec and to hooks in a linked worktree).
+	var env []string
+	for _, kv := range os.Environ() {
+		if !strings.HasPrefix(kv, "GIT_") {
+			env = append(env, kv)
+		}
+	}
 	git := func(args ...string) string {
-		out, err := exec.Command("git", append([]string{"-C", k.Root}, args...)...).CombinedOutput()
+		cmd := exec.Command("git", append([]string{"-C", k.Root}, args...)...)
+		cmd.Env = env
+		out, err := cmd.CombinedOutput()
 		if err != nil {
 			t.Fatalf("git %v: %v\n%s", args, err, out)
 		}
