@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.2.2
+
+- The Mac binaries are signed with keykosh's own key, so macOS takes each new
+  version for the same program.
+- `npm install -g keykosh` or `npx keykosh` installs it too.
+- Moved to github.com/debkosh/keykosh.
+
 ## v0.2.1
 
 - `init` on a folder that is already a kosh changes nothing and asks for no
