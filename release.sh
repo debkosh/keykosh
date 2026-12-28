@@ -33,6 +33,10 @@ for f in "$DIST"/keykosh-darwin-*; do
 	codesign --verify --strict -R="$REQUIREMENT" "$f"
 done
 rm "$DIST/requirement"
+# A binary without its stamped amarit.json never updates again: v0.2.2 shipped
+# that way, stamped for amarit's new module path while go.mod had the old one.
+OUT=$("$DIST/keykosh-$(go env GOOS)-$(go env GOARCH)" version 2>&1)
+[ "$OUT" = "keykosh ${VERSION#v}" ] || { echo "the version or update config was not stamped in: $OUT" >&2; exit 1; }
 (cd "$DIST" && shasum -a 256 keykosh-* > SHA256SUMS)
 gh release download --pattern releases.json -O "$DIST/releases.json" 2>/dev/null || true
 amarit release -version "$VERSION" -dist "$DIST" -out "$DIST/releases.json"

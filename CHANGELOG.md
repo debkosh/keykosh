@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.2.3
+
+- `keykosh update` works again. v0.2.2 was built without its update address
+  and stays where it is: install this one with the install script.
+
 ## v0.2.2
 
 - The Mac binaries are signed with keykosh's own key, so macOS takes each new
