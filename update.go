@@ -7,7 +7,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/sudiptadeb/amarit"
+	"github.com/debkosh/amarit"
 )
 
 // Every run says when a newer keykosh is out, checking the release manifest

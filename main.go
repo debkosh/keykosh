@@ -10,7 +10,7 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/sudiptadeb/amarit"
+	"github.com/debkosh/amarit"
 	"golang.org/x/term"
 )
 

@@ -4,7 +4,7 @@ go 1.26.5
 
 require (
 	filippo.io/age v1.3.2
-	github.com/sudiptadeb/amarit v0.7.0
+	github.com/debkosh/amarit v0.18.2
 	golang.org/x/term v0.48.0
 )
 
